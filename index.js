@@ -16,6 +16,7 @@ const tickRate = 2000;
 const app = express();
 
 // Discord client
+console.log("Logging in")
 const dc = await Bot.login();
 
 // Keyword watcher
@@ -24,6 +25,7 @@ const keywordWatcher = KeywordWatcher(dc);
 const createdFolders = Store.ls(Store.dataRoot);
 let cache = [];
 
+console.log("About to make dirs")
 for (const v of stalkList) {
   cache.push(new ProfileCache(v, dc));
   if (!createdFolders.includes(v)) {
