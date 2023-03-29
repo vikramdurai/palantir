@@ -8,7 +8,8 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "server": "node --no-warnings ./index.js",
     "deploy-commands": "node src/UpdateCommands.js",
-    "start": "npm run deploy-commands && npm run server"
+    "build": "npm run deploy-commands",
+    "start": "npm run server",
   },
   "dependencies": {
     "node-fetch": "3.3.0",
