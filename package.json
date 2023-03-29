@@ -9,7 +9,7 @@
     "server": "node --no-warnings ./index.js",
     "deploy-commands": "node src/UpdateCommands.js",
     "build": "npm run deploy-commands",
-    "start": "npm run server",
+    "start": "npm run server"
   },
   "dependencies": {
     "node-fetch": "3.3.0",
