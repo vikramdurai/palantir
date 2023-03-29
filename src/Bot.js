@@ -28,7 +28,9 @@ for (const file of commandFiles) {
 // });
 
 client.on("interactionCreate", async interaction => {
-	
+	console.log("[bot] Interaction received.");
+    let general = client.channels.cache.get(secrets.CHANNEL_ID);
+    general.send("test");
 	if (!interaction.isChatInputCommand()) return;
 
 	// Give a reply and then edit it later so we have extra time
