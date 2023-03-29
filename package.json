@@ -1,0 +1,21 @@
+{
+  "name": "ka-stalker-program",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "stalks a list of ka users",
+  "main": "./index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "server": "node --no-warnings ./index.js",
+    "deploy-commands": "node src/UpdateCommands.js",
+    "start": "npm run deploy-commands && npm run server"
+  },
+  "dependencies": {
+    "node-fetch": "3.3.0",
+    "express": "4.18.2",
+    "discord.js": "14.7.1",
+    "tempmail.lol": "2.0.3"
+  },
+  "author": "Prometheus",
+  "license": "ISC"
+}
