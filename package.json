@@ -1,8 +1,8 @@
 {
-  "name": "ka-stalker-program",
+  "name": "ka-monitor",
   "version": "1.0.0",
   "type": "module",
-  "description": "stalks a list of ka users",
+  "description": "monitors a list of Khan Academy users",
   "main": "./index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",

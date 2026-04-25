@@ -1,48 +1,81 @@
-# ka-stalker-program
-Stalks a list of KA users.
+# ka-monitor
+Monitors a list of Khan Academy users and reports activity to Discord.
 
-Features:
-* Logs changes in bio
-* Logs program creations
-* Logs program updates
-* Logs program deletions
-* Logs comment creations
-* Logs comment deletions
-* Backs up new programs and backs up edits
+## What It Does
+- Detects profile bio changes
+- Detects project creations, updates, and deletions
+- Detects comment creations and deletions
+- Backs up new and edited projects
+- Scans public discussion content for configured keywords
+- Posts updates into a Discord channel
 
-Data is stored locally. Can be configured to run on a mega.nz drive as well.
+The project stores monitoring data locally or through `megatools`, depending on how `src/Store.js` is configured.
 
-## Installation
-`git clone https://github.com/white-mice/ka-stalker-program; cd ka-stalker-program`
+## Project Status
+This is an old personal project that has not been maintained in years. It is being published for reference, not as a polished or actively supported tool.
 
-### Dependencies
-You need Node and NPM to run this.
+Some parts of the integration are likely broken against current Khan Academy or Discord APIs.
 
-To install the other dependencies, run `npm install`. The only external dependency
-is [Chalk](https://github.com/chalk/chalk), because I like having color terminal output.
+## Repository Layout
+- `index.js`: main polling loop and web process bootstrap
+- `src/API.js`: Khan Academy API requests
+- `src/ProfileCache.js`: profile/project/comment monitoring logic
+- `src/KeywordWatcher.js`: keyword scanning
+- `src/Bot.js`: Discord bot login and slash command handling
+- `src/UpdateCommands.js`: Discord slash command registration
+- `src/commands/`: slash command implementations
+- `user-watchlist.json`: usernames to monitor
+- `keyword-watchlist.json`: keywords to detect
 
-You will also need to create a `secrets.json` and put in your KA auth info:
+## Configuration
+The code expects a local `secrets.json` file. It is intentionally gitignored and not included in the repository.
+
+At minimum, the current code references these keys:
+
 ```json
 {
-	"KAAS": "[your KAAS]"
+  "KAAS": "...",
+  "DISCORD_API_TOKEN": "...",
+  "CLIENT_ID": "...",
+  "SERVER_ID": "...",
+  "CHANNEL_ID": "..."
 }
 ```
 
+For Mega-backed storage, the repository also expects a local `.megarc` file:
 
-#### Mega.nz drive
-To enable mega.nz storage, you'll need to log into the drive.
-Edit `.megarc`:
 ```ini
 [Login]
 Username = (mega.nz username)
 Password = (password)
 ```
 
-~~Then edit `src/Store.js` and set `IS_USING_MEGA` to `true`~~ already set to true,
-need to make it so it can use local fileystem again.
+## Installation
+You need Node.js and npm.
 
-**TODO**: Make mega.nz interfacing easier.
+Install dependencies with:
+
+```bash
+npm install
+```
 
 ## Running
-Add the usernames of the users you want to stalk in `stalkList.json`, and then:
-`npm start`
+1. Add usernames to `user-watchlist.json`.
+2. Optionally add keywords to `keyword-watchlist.json`.
+3. Provide local `secrets.json` and, if needed, `.megarc`.
+4. Start the process:
+
+```bash
+npm start
+```
+
+If you need to register Discord slash commands, run:
+
+```bash
+npm run deploy-commands
+```
+
+## Notes
+- The current code in `src/Store.js` is hardcoded to use Mega storage.
+- The slash command set is experimental and not documented as stable.
+- This repository is being published in a mostly archival state.

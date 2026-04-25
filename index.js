@@ -1,7 +1,7 @@
 import ProfileCache from "./src/ProfileCache.js";
 import Store from "./src/Store.js";
 import * as Bot from "./src/Bot.js";
-import stalkList from "./user-watchlist.json" assert {type: "json"}
+import monitorList from "./user-watchlist.json" assert {type: "json"}
 import KeywordWatcher from "./src/KeywordWatcher.js";
 
 // import chalk from "chalk";
@@ -26,7 +26,7 @@ const createdFolders = Store.ls(Store.dataRoot);
 let cache = [];
 
 console.log("About to make dirs")
-for (const v of stalkList) {
+for (const v of monitorList) {
   cache.push(new ProfileCache(v, dc));
   if (!createdFolders.includes(v)) {
     Store.newDir(Store.dataRoot + v);
@@ -37,7 +37,7 @@ cache = await Promise.all(cache);
 
 // Initializing
 app.get("/", (req, res) => { res.send("Hello, world!") });
-app.listen(3000, () => console.log("Starting project stalker..."));
+app.listen(3000, () => console.log("Starting project monitor..."));
 setInterval(
   async () => {
     await Promise.all(cache.map(v => v.updateLoop()));
